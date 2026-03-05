@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vertical Zoning — NEPSE Complex</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,200;6..12,300;6..12,400;6..12,500;6..12,600;6..12,700&display=swap');
+
+/* ─────────────────────────────────────────────────────
+   THEME TOKENS
+───────────────────────────────────────────────────── */
+:root {
+  --radius-sm: 10px;
+  --radius-xs: 7px;
+
+  /* zone colors — same both themes */
+  --c-exchange:   #E8820C;
+  --c-rental:     #E8407A;
+  --c-convention: #12B76A;
+  --c-public:     #2E8CE8;
+  --c-tech:       #7C3AED;
+  --c-support:    #D97706;
+  --c-basement:   #64748B;
+}
+
+/* ── DARK ── */
+[data-theme="dark"] {
+  --bg:            #080c18;
+  --bg-header:     rgba(8,12,24,0.70);
+  --bg-footer:     rgba(8,12,24,0.80);
+  --bg-bld-header: rgba(255,255,255,0.02);
+  --orb-opacity:   0.28;
+
+  --glass-card:    rgba(255,255,255,0.065);
+  --glass-hover:   rgba(255,255,255,0.10);
+  --glass-active:  rgba(255,255,255,0.15);
+  --glass-border:  rgba(255,255,255,0.11);
+  --glass-border-active: rgba(255,255,255,0.22);
+  --glass-shine:   rgba(255,255,255,0.035);
+  --glass-desc:    rgba(255,255,255,0.04);
+  --glass-desc-border: rgba(255,255,255,0.07);
+  --glass-stat:    rgba(255,255,255,0.05);
+  --glass-stat-border: rgba(255,255,255,0.09);
+  --glass-meta:    rgba(255,255,255,0.04);
+  --glass-meta-border: rgba(255,255,255,0.08);
+  --glass-space:   rgba(255,255,255,0.04);
+  --glass-space-hover: rgba(255,255,255,0.07);
+  --glass-space-border: rgba(255,255,255,0.07);
+  --glass-sep-row: rgba(255,255,255,0.02);
+
+  --divider:       rgba(255,255,255,0.06);
+  --divider-heavy: rgba(255,255,255,0.10);
+
+  --text-primary:   rgba(255,255,255,0.95);
+  --text-secondary: rgba(255,255,255,0.55);
+  --text-tertiary:  rgba(255,255,255,0.30);
+
+  --scrollbar:     rgba(255,255,255,0.10);
+  --grid-line:     rgba(255,255,255,0.015);
+
+  --orb1: #0d2244;
+  --orb2: #0a1f3a;
+  --orb3: #122040;
+
+  --tab-bg:        rgba(255,255,255,0.06);
+  --tab-border:    rgba(255,255,255,0.09);
+  --tab-active-bg: rgba(255,255,255,0.13);
+  --tab-shadow:    rgba(0,0,0,0.35);
+
+  --toggle-bg:     rgba(255,255,255,0.08);
+  --toggle-border: rgba(255,255,255,0.12);
+  --toggle-knob:   rgba(255,255,255,0.9);
+  --toggle-icon:   '☀';
+
+  --stat-shine: rgba(255,255,255,0.10);
+  --table-hover: rgba(255,255,255,0.04);
+  --zone-bar-track: rgba(255,255,255,0.07);
+  --level-color: rgba(255,255,255,0.35);
+}
+
+/* ── LIGHT ── */
+[data-theme="light"] {
+  --bg:            #f0f4fa;
+  --bg-header:     rgba(240,244,250,0.80);
+  --bg-footer:     rgba(240,244,250,0.85);
+  --bg-bld-header: rgba(0,0,0,0.02);
+  --orb-opacity:   0.18;
+
+  --glass-card:    rgba(255,255,255,0.65);
+  --glass-hover:   rgba(255,255,255,0.82);
+  --glass-active:  rgba(255,255,255,0.92);
+  --glass-border:  rgba(0,0,0,0.08);
+  --glass-border-active: rgba(0,0,0,0.16);
+  --glass-shine:   rgba(255,255,255,0.60);
+  --glass-desc:    rgba(255,255,255,0.55);
+  --glass-desc-border: rgba(0,0,0,0.07);
+  --glass-stat:    rgba(255,255,255,0.60);
+  --glass-stat-border: rgba(0,0,0,0.07);
+  --glass-meta:    rgba(255,255,255,0.50);
+  --glass-meta-border: rgba(0,0,0,0.07);
+  --glass-space:   rgba(255,255,255,0.55);
+  --glass-space-hover: rgba(255,255,255,0.80);
+  --glass-space-border: rgba(0,0,0,0.07);
+  --glass-sep-row: rgba(0,0,0,0.02);
+
+  --divider:       rgba(0,0,0,0.07);
+  --divider-heavy: rgba(0,0,0,0.12);
+
+  --text-primary:   rgba(10,14,30,0.90);
+  --text-secondary: rgba(10,14,30,0.50);
+  --text-tertiary:  rgba(10,14,30,0.32);
+
+  --scrollbar:     rgba(0,0,0,0.12);
+  --grid-line:     rgba(0,0,0,0.025);
+
+  --orb1: #c5d8f5;
+  --orb2: #bfd6f8;
+  --orb3: #d0e4fc;
+
+  --tab-bg:        rgba(0,0,0,0.05);
+  --tab-border:    rgba(0,0,0,0.08);
+  --tab-active-bg: rgba(255,255,255,0.85);
+  --tab-shadow:    rgba(0,0,0,0.12);
+
+  --toggle-bg:     rgba(0,0,0,0.06);
+  --toggle-border: rgba(0,0,0,0.10);
+  --toggle-knob:   #1a1f35;
+  --toggle-icon:   '☾';
+
+  --stat-shine: rgba(255,255,255,0.70);
+  --table-hover: rgba(0,0,0,0.03);
+  --zone-bar-track: rgba(0,0,0,0.07);
+  --level-color: rgba(10,14,30,0.35);
+}
+
+/* ─────────────────────────────────────────────────────
+   BASE
+───────────────────────────────────────────────────── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html, body {
+  height:100%; overflow:hidden;
+  font-family:'Nunito Sans',-apple-system,BlinkMacSystemFont,'SF Pro Text',sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+body { background:var(--bg); position:relative; transition:background 0.35s ease; }
+
+/* background grid */
+body::before {
+  content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:52px 52px;
+  transition:background-image 0.35s;
+}
+
+/* orbs */
+.bg-orbs { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+.orb { position:absolute; border-radius:50%; filter:blur(100px); opacity:var(--orb-opacity); animation:drift 20s ease-in-out infinite alternate; transition:opacity 0.4s; }
+.orb-1 { width:700px;height:700px; top:-200px;left:-150px; animation-delay:0s; }
+.orb-2 { width:500px;height:500px; bottom:-100px;right:-80px; animation-delay:-8s; }
+.orb-3 { width:350px;height:350px; top:35%;left:35%; animation-delay:-14s; }
+[data-theme="dark"] .orb-1 { background:radial-gradient(circle,#0d2244,transparent); }
+[data-theme="dark"] .orb-2 { background:radial-gradient(circle,#0a1f3a,transparent); }
+[data-theme="dark"] .orb-3 { background:radial-gradient(circle,#122040,transparent); }
+[data-theme="light"] .orb-1 { background:radial-gradient(circle,#c5d8f5,transparent); }
+[data-theme="light"] .orb-2 { background:radial-gradient(circle,#bfd6f8,transparent); }
+[data-theme="light"] .orb-3 { background:radial-gradient(circle,#d0e4fc,transparent); }
+@keyframes drift { from{transform:translate(0,0)scale(1)} to{transform:translate(25px,18px)scale(1.04)} }
+
+/* ─────────────────────────────────────────────────────
+   APP SHELL
+───────────────────────────────────────────────────── */
+.app { position:relative; z-index:1; height:100vh; display:flex; flex-direction:column; }
+
+/* ── HEADER ── */
+header {
+  flex-shrink:0; padding:14px 22px 12px;
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  border-bottom:1px solid var(--divider);
+  backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px);
+  background:var(--bg-header);
+  transition:background 0.35s, border-color 0.35s;
+}
+h1 { font-size:15px; font-weight:700; letter-spacing:-0.3px; color:var(--text-primary); }
+.header-sub { font-size:11px; font-weight:400; color:var(--text-secondary); margin-top:2px; }
+
+.header-controls { display:flex; align-items:center; gap:10px; }
+
+/* Tab group */
+.tab-group { display:flex; background:var(--tab-bg); border:1px solid var(--tab-border); border-radius:9px; padding:3px; gap:2px; }
+.tab-btn {
+  padding:5px 16px; font-size:11px; font-weight:600; font-family:inherit;
+  border:none; border-radius:6px; cursor:pointer;
+  transition:all 0.18s; color:var(--text-secondary); background:transparent; letter-spacing:0.04em;
+}
+.tab-btn.active { background:var(--tab-active-bg); color:var(--text-primary); box-shadow:0 1px 4px var(--tab-shadow); }
+
+/* Theme toggle */
+.theme-toggle {
+  width:38px; height:22px; border-radius:11px;
+  background:var(--toggle-bg); border:1px solid var(--toggle-border);
+  cursor:pointer; position:relative; flex-shrink:0;
+  transition:background 0.3s, border-color 0.3s;
+  display:flex; align-items:center; padding:2px;
+}
+.theme-toggle-knob {
+  width:16px; height:16px; border-radius:50%;
+  background:var(--toggle-knob);
+  transition:transform 0.25s ease, background 0.3s;
+  display:flex; align-items:center; justify-content:center;
+  font-size:9px; line-height:1;
+}
+[data-theme="light"] .theme-toggle-knob { transform:translateX(16px); }
+.theme-toggle-label { font-size:9px; position:absolute; right:6px; color:var(--text-tertiary); pointer-events:none; }
+[data-theme="light"] .theme-toggle-label { left:6px; right:auto; }
+
+/* ── BODY ── */
+.body { flex:1; display:flex; min-height:0; overflow:hidden; }
+
+/* ── BUILDINGS COLUMN ── */
+.col-buildings {
+  width:560px; flex-shrink:0;
+  display:flex; flex-direction:column;
+  border-right:1px solid var(--divider);
+  overflow:hidden; transition:border-color 0.35s;
+}
+.building-headers {
+  display:flex; flex-shrink:0;
+  border-bottom:1px solid var(--divider);
+  background:var(--bg-bld-header);
+  transition:background 0.35s, border-color 0.35s;
+}
+.bld-header { flex:1; padding:9px 14px; display:flex; align-items:center; gap:8px; }
+.bld-header-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+.bld-header-sep { width:1px; background:var(--divider); flex-shrink:0; transition:background 0.35s; }
+.bld-header-title { font-size:11px; font-weight:700; letter-spacing:0.04em; color:var(--text-primary); }
+.bld-header-sub { font-size:9px; font-weight:400; color:var(--text-tertiary); margin-top:1px; }
+
+.stacks-row {
+  flex:1; display:flex; overflow-y:auto; overflow-x:hidden;
+  scrollbar-width:thin; scrollbar-color:var(--scrollbar) transparent;
+}
+.stacks-row::-webkit-scrollbar { width:3px; }
+.stacks-row::-webkit-scrollbar-thumb { background:var(--scrollbar); border-radius:2px; }
+
+.stack { flex:1; padding:12px 8px 40px; border-right:1px solid var(--divider); display:flex; flex-direction:column; gap:4px; transition:border-color 0.35s; }
+.stack:last-child { border-right:none; }
+
+/* Zone separator */
+.zone-sep { display:flex; align-items:center; gap:6px; padding:12px 4px 6px; }
+.zone-sep-line { flex:1; height:1px; background:var(--divider); transition:background 0.35s; }
+.zone-sep-label { font-size:9px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-tertiary); white-space:nowrap; }
+
+/* ── FLOOR CARD ── */
+.floor-card {
+  display:flex; align-items:center; gap:9px;
+  padding:9px 11px; border-radius:var(--radius-sm);
+  border:1px solid var(--glass-border);
+  background:var(--glass-card);
+  cursor:pointer; flex-shrink:0;
+  transition:background 0.16s, border-color 0.16s, transform 0.14s, box-shadow 0.16s;
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  position:relative; overflow:hidden;
+  animation:slideIn 0.35s ease both;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.floor-card::before {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(135deg,var(--glass-shine) 0%,transparent 55%);
+  pointer-events:none;
+}
+.floor-card:hover { background:var(--glass-hover); transform:translateX(2px); box-shadow:0 2px 8px rgba(0,0,0,0.08); }
+.floor-card.active { background:var(--glass-active); border-color:var(--glass-border-active); transform:translateX(3px); box-shadow:0 2px 12px rgba(0,0,0,0.10); }
+.floor-card.active .accent-bar { opacity:1; }
+
+.accent-bar { position:absolute; left:0;top:0;bottom:0; width:3px; border-radius:3px 0 0 3px; opacity:0.4; transition:opacity 0.2s; }
+.floor-badge { width:32px; height:32px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:700; letter-spacing:-0.2px; flex-shrink:0; }
+.floor-card-body { flex:1; min-width:0; }
+.floor-card-name { font-size:12px; font-weight:600; color:var(--text-primary); letter-spacing:-0.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:1px; }
+.floor-card-sub { font-size:10px; font-weight:400; color:var(--text-secondary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.floor-card-area { font-size:11px; font-weight:600; color:var(--text-primary); white-space:nowrap; letter-spacing:-0.2px; }
+.floor-card-unit { font-size:9px; color:var(--text-tertiary); }
+
+/* Basement section */
+.basement-section {
+  padding:8px 12px 8px; flex-shrink:0;
+  border-top:1px solid var(--divider);
+  display:flex; flex-direction:column; gap:4px;
+  transition:border-color 0.35s;
+}
+.basement-label {
+  font-size:9px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase;
+  color:var(--text-tertiary); padding:6px 2px 4px;
+  display:flex; align-items:center; gap:6px;
+}
+.basement-label::after { content:''; flex:1; height:1px; background:var(--divider); transition:background 0.35s; }
+
+.basement-card {
+  display:flex; align-items:center; gap:9px;
+  padding:9px 12px; border-radius:var(--radius-sm);
+  border:1px solid var(--glass-border);
+  background:var(--glass-card);
+  cursor:pointer; flex-shrink:0;
+  transition:background 0.16s, transform 0.14s, box-shadow 0.16s;
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  position:relative; overflow:hidden;
+  box-shadow:0 1px 3px rgba(0,0,0,0.05);
+}
+.basement-card::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,var(--glass-shine) 0%,transparent 55%); pointer-events:none; }
+.basement-card:hover { background:var(--glass-hover); box-shadow:0 2px 8px rgba(0,0,0,0.08); }
+.basement-card.active { background:var(--glass-active); border-color:var(--glass-border-active); box-shadow:0 2px 12px rgba(0,0,0,0.10); }
+.basement-card.active .accent-bar { opacity:1; }
+
+/* ── DETAIL PANEL ── */
+.col-detail {
+  flex:1; overflow-y:auto; padding:22px 22px 40px;
+  scrollbar-width:thin; scrollbar-color:var(--scrollbar) transparent;
+  transition:background 0.35s;
+}
+.col-detail::-webkit-scrollbar { width:3px; }
+.col-detail::-webkit-scrollbar-thumb { background:var(--scrollbar); border-radius:2px; }
+
+.empty-state { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; color:var(--text-tertiary); text-align:center; }
+.empty-icon { font-size:44px; opacity:0.25; }
+.empty-text { font-size:13px; line-height:1.6; }
+
+.detail-floor-tag { font-size:11px; font-weight:600; color:var(--text-secondary); letter-spacing:0.04em; margin-bottom:5px; }
+.detail-title { font-size:22px; font-weight:700; color:var(--text-primary); letter-spacing:-0.5px; line-height:1.2; margin-bottom:8px; }
+.detail-chip { display:inline-flex; align-items:center; padding:4px 12px; border-radius:20px; font-size:11px; font-weight:600; letter-spacing:0.04em; margin-bottom:16px; }
+.detail-desc {
+  font-size:12px; font-weight:400; color:var(--text-secondary); line-height:1.72; margin-bottom:20px;
+  padding:13px 15px; border-radius:var(--radius-sm);
+  background:var(--glass-desc); border:1px solid var(--glass-desc-border);
+  transition:background 0.35s, border-color 0.35s;
+}
+.stats-row { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:20px; }
+.stat-card {
+  background:var(--glass-stat); border:1px solid var(--glass-stat-border); border-radius:var(--radius-sm);
+  padding:13px 14px; position:relative; overflow:hidden;
+  transition:background 0.35s, border-color 0.35s;
+  box-shadow:0 1px 3px rgba(0,0,0,0.04);
+}
+.stat-card::before { content:''; position:absolute; top:0;left:0;right:0; height:1px; background:var(--stat-shine); }
+.stat-label { font-size:9px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-tertiary); margin-bottom:6px; }
+.stat-value { font-size:17px; font-weight:700; color:var(--text-primary); letter-spacing:-0.4px; line-height:1; }
+.stat-unit { font-size:10px; color:var(--text-tertiary); margin-top:2px; }
+
+.spaces-title { font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-tertiary); margin-bottom:8px; }
+.space-row {
+  display:flex; align-items:center; gap:9px; padding:9px 12px;
+  background:var(--glass-space); border:1px solid var(--glass-space-border); border-radius:var(--radius-xs);
+  margin-bottom:4px; transition:background 0.14s, border-color 0.35s;
+}
+.space-row:hover { background:var(--glass-space-hover); }
+.space-dot { width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+.space-name { flex:1; font-size:12px; font-weight:500; color:var(--text-primary); }
+.space-area { font-size:10px; font-weight:500; color:var(--text-secondary); white-space:nowrap; }
+
+.access-row { display:flex; align-items:center; gap:9px; padding:11px 15px; border-radius:var(--radius-sm); margin-top:16px; font-size:12px; font-weight:500; border:1px solid; }
+
+/* ── LEGEND ── */
+.col-legend {
+  width:188px; flex-shrink:0;
+  border-left:1px solid var(--divider); padding:18px 14px;
+  overflow-y:auto; scrollbar-width:none;
+  transition:border-color 0.35s;
+}
+.col-legend::-webkit-scrollbar { display:none; }
+.legend-section-title { font-size:9px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-tertiary); margin-bottom:8px; }
+.legend-item { display:flex; align-items:center; gap:8px; padding:5px 6px; border-radius:var(--radius-xs); font-size:11px; font-weight:500; color:var(--text-secondary); margin-bottom:1px; }
+.legend-swatch { width:9px; height:9px; border-radius:2px; flex-shrink:0; }
+.legend-sep { height:1px; background:var(--divider); margin:12px 0; transition:background 0.35s; }
+.meta-block {
+  background:var(--glass-meta); border:1px solid var(--glass-meta-border); border-radius:var(--radius-sm); padding:11px;
+  margin-top:10px; transition:background 0.35s, border-color 0.35s;
+}
+.meta-row { display:flex; justify-content:space-between; align-items:baseline; padding:3px 0; font-size:10px; border-bottom:1px solid var(--divider); }
+.meta-row:last-child { border-bottom:none; }
+.meta-label { color:var(--text-tertiary); }
+.meta-val { color:var(--text-primary); font-weight:700; letter-spacing:-0.2px; }
+
+/* ── FOOTER ── */
+.footer-bar {
+  flex-shrink:0; display:flex;
+  border-top:1px solid var(--divider);
+  background:var(--bg-footer);
+  backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+  overflow-x:auto; scrollbar-width:none;
+  transition:background 0.35s, border-color 0.35s;
+}
+.footer-bar::-webkit-scrollbar { display:none; }
+.footer-stat { display:flex; flex-direction:column; padding:8px 20px; border-right:1px solid var(--divider); gap:2px; flex-shrink:0; transition:border-color 0.35s; }
+.footer-stat-label { font-size:9px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-tertiary); }
+.footer-stat-val { font-size:13px; font-weight:700; color:var(--text-primary); letter-spacing:-0.3px; }
+
+/* ── AREA TABLE ── */
+.area-table { width:100%; border-collapse:collapse; }
+.area-table th { text-align:left; padding:7px 10px; font-size:9px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-tertiary); border-bottom:1px solid var(--divider-heavy); }
+.area-table th:nth-child(n+3) { text-align:right; }
+.area-table td { padding:8px 10px; font-size:12px; color:var(--text-primary); border-bottom:1px solid var(--divider); vertical-align:middle; }
+.area-table td:nth-child(n+3) { text-align:right; color:var(--text-secondary); }
+.area-table tr { transition:background 0.12s; cursor:pointer; }
+.area-table tr:hover td { background:var(--table-hover); }
+.area-table .total-row td { border-top:1px solid var(--divider-heavy); border-bottom:none; font-weight:700; font-size:12px; color:var(--text-primary); padding-top:11px; }
+.area-table .section-row td { background:var(--glass-sep-row); font-size:9px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-tertiary); padding:10px 10px 4px; border-bottom:none; cursor:default; }
+
+.zone-bar-row { margin-bottom:10px; }
+.zone-bar-header { display:flex; justify-content:space-between; margin-bottom:5px; }
+.zone-bar-track { height:3px; background:var(--zone-bar-track); border-radius:3px; overflow:hidden; }
+.zone-bar-fill { height:100%; border-radius:3px; transition:width 0.65s ease; }
+
+/* ── ANIMATIONS ── */
+@keyframes slideIn { from{opacity:0;transform:translateX(-10px)} to{opacity:1;transform:translateX(0)} }
+@keyframes fadeUp  { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+.detail-animate { animation:fadeUp 0.28s ease both; }
+</style>
+</head>
+<body>
+
+<div class="bg-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <header>
+    <div>
+      <h1>Vertical Zoning — NEPSE Complex</h1>
+      <div class="header-sub">Kathmandu · 10 Ropani · FAR 3 · Office Tower + Separate Convention Hall</div>
+    </div>
+    <div class="header-controls">
+      <div class="tab-group">
+        <button class="tab-btn active" onclick="setTab('zoning',this)">Zoning</button>
+        <button class="tab-btn" onclick="setTab('schedule',this)">Area Schedule</button>
+      </div>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <div class="theme-toggle-knob" id="toggle-knob">
+          <span id="toggle-icon">🌙</span>
+        </div>
+      </button>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- BUILDINGS -->
+    <div class="col-buildings" id="col-buildings">
+      <div class="building-headers" id="bld-headers"></div>
+      <div class="stacks-row" id="stacks-row">
+        <div class="stack" id="stack-tower"></div>
+        <div class="stack" id="stack-conv"></div>
+      </div>
+    </div>
+
+    <!-- DETAIL -->
+    <div class="col-detail" id="col-detail">
+      <div class="empty-state">
+        <div class="empty-icon">🏛</div>
+        <div class="empty-text">Select any floor to<br>explore its programme</div>
+      </div>
+    </div>
+
+    <!-- LEGEND -->
+    <div class="col-legend">
+      <div class="legend-section-title">Use Zone</div>
+      <div class="legend-item"><div class="legend-swatch" style="background:var(--c-exchange)"></div>Exchange HQ</div>
+      <div class="legend-item"><div class="legend-swatch" style="background:var(--c-rental)"></div>Rental Office</div>
+      <div class="legend-item"><div class="legend-swatch" style="background:var(--c-convention)"></div>Convention</div>
+      <div class="legend-item"><div class="legend-swatch" style="background:var(--c-public)"></div>Public / Civic</div>
+      <div class="legend-item"><div class="legend-swatch" style="background:var(--c-tech)"></div>Technical</div>
+      <div class="legend-item"><div class="legend-swatch" style="background:var(--c-support)"></div>Support</div>
+      <div class="legend-item"><div class="legend-swatch" style="background:var(--c-basement)"></div>Basement</div>
+      <div class="legend-sep"></div>
+      <div class="legend-section-title">Access Level</div>
+      <div class="legend-item"><div class="legend-swatch" style="background:#12B76A;border-radius:50%"></div>Public</div>
+      <div class="legend-item"><div class="legend-swatch" style="background:#F59E0B;border-radius:50%"></div>Semi-Public</div>
+      <div class="legend-item"><div class="legend-swatch" style="background:#EF4444;border-radius:50%"></div>Secure</div>
+      <div class="legend-item"><div class="legend-swatch" style="background:#7C3AED;border-radius:50%"></div>Restricted</div>
+      <div class="legend-sep"></div>
+      <div class="meta-block">
+        <div class="meta-row"><span class="meta-label">Site</span><span class="meta-val">10 Ropani</span></div>
+        <div class="meta-row"><span class="meta-label">Area</span><span class="meta-val">5,087 m²</span></div>
+        <div class="meta-row"><span class="meta-label">FAR</span><span class="meta-val">3.0</span></div>
+        <div class="meta-row"><span class="meta-label">Tower</span><span class="meta-val">14 levels</span></div>
+        <div class="meta-row"><span class="meta-label">Conv. Hall</span><span class="meta-val">5 levels</span></div>
+        <div class="meta-row"><span class="meta-label">Total GFA</span><span class="meta-val">~15,300 m²</span></div>
+        <div class="meta-row"><span class="meta-label">Hall cap.</span><span class="meta-val">1,000 pax</span></div>
+      </div>
+    </div>
+
+  </div><!-- /body -->
+
+  <div class="footer-bar">
+    <div class="footer-stat"><div class="footer-stat-label">Tower GFA</div><div class="footer-stat-val">11,700 m²</div></div>
+    <div class="footer-stat"><div class="footer-stat-label">Convention GFA</div><div class="footer-stat-val">3,650 m²</div></div>
+    <div class="footer-stat"><div class="footer-stat-label">Exchange HQ NLA</div><div class="footer-stat-val">3,800 m²</div></div>
+    <div class="footer-stat"><div class="footer-stat-label">Rental NLA × 4</div><div class="footer-stat-val">3,040 m²</div></div>
+    <div class="footer-stat"><div class="footer-stat-label">Convention Cap.</div><div class="footer-stat-val">1,000 persons</div></div>
+    <div class="footer-stat"><div class="footer-stat-label">Buildings</div><div class="footer-stat-val">Independent ops</div></div>
+  </div>
+
+</div><!-- /app -->
+
+<script>
+// ─────────────────────────────────────────────────────────────
+// ZONE COLORS (readable on both themes)
+// ─────────────────────────────────────────────────────────────
+const C = {
+  exchange:   '#E8820C',
+  rental:     '#E8407A',
+  convention: '#12B76A',
+  public:     '#2E8CE8',
+  tech:       '#7C3AED',
+  support:    '#D97706',
+  basement:   '#64748B',
+};
+const ACCESS = { public:'#12B76A', semi:'#F59E0B', secure:'#EF4444', restricted:'#7C3AED' };
+const ACCESS_ICON = { public:'🟢', semi:'🟡', secure:'🔴', restricted:'🟣' };
+
+// ─────────────────────────────────────────────────────────────
+// FLOOR DATA
+// ─────────────────────────────────────────────────────────────
+const TOWER = [
+  {
+    id:'t-roof', level:'Roof', label:'Rooftop Terrace + Plant', sub:'Solar PV · MEP Plant · Staff Green Terrace',
+    zone:'support', gfa:480, sqft:5167, occ:'Staff only', accessType:'restricted', building:'tower',
+    access:'Maintenance & authorised staff only',
+    desc:'Split-use roof level. The south half is a landscaped terrace for exchange staff and rental tenants — a rare outdoor amenity in Kathmandu. The north half houses MEP plantroom (cooling towers, HVAC) and an 80 kWp solar PV canopy targeting partial on-site energy generation.',
+    spaces:[
+      {n:'MEP Plant Room',       a:'220 m² / 2,368 sq ft', c:'#D97706'},
+      {n:'Solar PV Canopy',      a:'160 m² / 1,722 sq ft', c:'#D97706'},
+      {n:'Staff Green Terrace',  a:'100 m² / 1,076 sq ft', c:'#E8820C'},
+    ],
+  },
+  {
+    id:'t-l13', level:'L13', label:'Executive Floor', sub:'CEO · CFO · Boardroom · Executive Dining',
+    zone:'exchange', gfa:950, sqft:10226, occ:'~40 + board', accessType:'secure', building:'tower',
+    access:'Biometric + card — CXO staff only',
+    desc:'Crown floor of the tower with the best city and Himalayan views. Houses CEO, CFO, CTO, COO and their secretariat. The 24-seat boardroom is used for board meetings, audit committee sessions, and SEBON regulatory hearings. Executive dining serves board and high-level guests via a private pantry kitchen.',
+    spaces:[
+      {n:'Executive Offices (CXO × 4)',     a:'160 m² / 1,722 sq ft', c:'#E8820C'},
+      {n:'PA / Secretariat Area',           a:'80 m² / 861 sq ft',    c:'#E8820C'},
+      {n:'Boardroom (24 seats)',             a:'80 m² / 861 sq ft',    c:'#E8820C'},
+      {n:'Executive Conference (14 seats)', a:'45 m² / 484 sq ft',    c:'#E8820C'},
+      {n:'Executive Dining (20 covers)',    a:'60 m² / 646 sq ft',    c:'#E8820C'},
+      {n:'Executive Pantry Kitchen',        a:'20 m² / 215 sq ft',    c:'#E8820C'},
+      {n:'Lift Lobby + WC + Waiting',       a:'115 m² / 1,238 sq ft', c:'#64748B'},
+    ],
+  },
+  {
+    id:'t-l12', level:'L12', label:'Back Office & IT', sub:'Legal · Finance · Index · HR · IT Infrastructure',
+    zone:'exchange', gfa:1000, sqft:10764, occ:'~70 persons', accessType:'secure', building:'tower',
+    access:'Card access — exchange staff only',
+    desc:'Back-office and analytical departments. Legal handles SEBON compliance, regulatory filings, and litigation. Finance manages internal accounts, payroll, and auditor liaison. Index & Data maintains NEPSE indices and market data vendor relationships. IT Infrastructure is co-located adjacent to the primary data centre riser below.',
+    spaces:[
+      {n:'Regulatory Affairs & Legal',  a:'144 m² / 1,550 sq ft', c:'#E8820C'},
+      {n:'Finance & Accounts',          a:'120 m² / 1,292 sq ft', c:'#E8820C'},
+      {n:'Index & Data Management',     a:'100 m² / 1,076 sq ft', c:'#E8820C'},
+      {n:'IT & Infrastructure Dept',    a:'200 m² / 2,153 sq ft', c:'#7C3AED'},
+      {n:'HR & Administration',         a:'100 m² / 1,076 sq ft', c:'#E8820C'},
+      {n:'Meeting Rooms × 2 (12-seat)', a:'70 m² / 753 sq ft',    c:'#E8820C'},
+      {n:'Secure Document Store',       a:'60 m² / 646 sq ft',    c:'#64748B'},
+      {n:'Lift Lobby + WC',            a:'116 m² / 1,249 sq ft', c:'#64748B'},
+    ],
+  },
+  {
+    id:'t-l11', level:'L11', label:'Market Operations Floor', sub:'Trading · Surveillance · Clearing · Risk · NOC',
+    zone:'exchange', gfa:1050, sqft:11302, occ:'~110 (24/7)', accessType:'secure', building:'tower',
+    access:'Dual-factor + biometric — zero visitor access ever',
+    desc:'The operational core of NEPSE. The trading floor supports 30 market operations staff on ultra-low-latency workstations connected to an isolated network with no public internet. Market Surveillance monitors live trading for manipulation via a large video wall. Clearing & Settlement handles T+2 post-trade processing. The NOC provides 24/7 network monitoring in a glazed room adjacent to IT.',
+    spaces:[
+      {n:'Trading Floor & Market Ops', a:'360 m² / 3,875 sq ft', c:'#EF4444'},
+      {n:'Market Surveillance',        a:'200 m² / 2,153 sq ft', c:'#EF4444'},
+      {n:'Clearing & Settlement',      a:'250 m² / 2,690 sq ft', c:'#EF4444'},
+      {n:'Risk Management',            a:'150 m² / 1,615 sq ft', c:'#EF4444'},
+      {n:'NOC — Network Ops Centre',   a:'60 m² / 646 sq ft',    c:'#7C3AED'},
+      {n:'Security Airlock + Lobby',   a:'80 m² / 861 sq ft',    c:'#64748B'},
+    ],
+  },
+  {
+    id:'t-l10', level:'L10', label:'Client & Training Floor', sub:'Member Services · Listing · Training · HR',
+    zone:'exchange', gfa:950, sqft:10226, occ:'~90 + visitors', accessType:'semi', building:'tower',
+    access:'Visitor badge — appointment required',
+    desc:'The public-facing floor of the exchange. Brokers, listed companies, and SEBON representatives are received here by appointment. The 80-seat training room hosts broker certification, investor education events, and regulator workshops. Accessible from the exchange lobby lift bank with visitor badge scanning at this level.',
+    spaces:[
+      {n:'Member Services (broker reception)', a:'150 m² / 1,615 sq ft', c:'#E8820C'},
+      {n:'Listing Department',                 a:'150 m² / 1,615 sq ft', c:'#E8820C'},
+      {n:'Training Room (80 seats)',           a:'120 m² / 1,292 sq ft', c:'#F59E0B'},
+      {n:'Public Affairs & Communications',    a:'80 m² / 861 sq ft',    c:'#E8820C'},
+      {n:'Meeting Rooms × 3 (8-seat)',         a:'66 m² / 710 sq ft',    c:'#E8820C'},
+      {n:'Waiting Lounge + Lift Lobby',        a:'100 m² / 1,076 sq ft', c:'#64748B'},
+    ],
+  },
+  // ── RENTAL ──
+  {
+    id:'t-l9', level:'L9', label:'Rental Office — Level 9', sub:'Premium Lettable · Top Floor · Himalayan Views',
+    zone:'rental', gfa:950, sqft:10226, occ:'~95 persons', accessType:'semi', building:'tower',
+    access:'Tenant card access — dedicated rental lift',
+    desc:'Top rental floor with unobstructed Himalayan views to the north — the most premium lettable floor in the complex. Delivered shell-and-core for tenant fit-out. The rental lobby and lift bank are completely independent from the exchange entrance; tenants never share circulation with exchange staff.',
+    spaces:[
+      {n:'Open Plan NLA',             a:'760 m² / 8,181 sq ft', c:'#E8407A'},
+      {n:'Meeting Rooms × 2 (8-seat)',a:'44 m² / 474 sq ft',    c:'#E8407A'},
+      {n:'Kitchenette + Break Area',  a:'30 m² / 323 sq ft',    c:'#E8407A'},
+      {n:'Lift Lobby + WC',          a:'116 m² / 1,249 sq ft', c:'#64748B'},
+    ],
+  },
+  {
+    id:'t-l8', level:'L8', label:'Rental Office — Level 8', sub:'Divisible into 2 × Half-Floor Suites',
+    zone:'rental', gfa:950, sqft:10226, occ:'~95 persons', accessType:'semi', building:'tower',
+    access:'Tenant card access',
+    desc:'Can be leased as one whole floor (760 m² NLA) or divided into two independent half-floor suites (~380 m² each) via a demountable partition with individual card-access entrances from the shared rental lift lobby.',
+    spaces:[
+      {n:'Suite A NLA',              a:'380 m² / 4,090 sq ft', c:'#E8407A'},
+      {n:'Suite B NLA',              a:'380 m² / 4,090 sq ft', c:'#E8407A'},
+      {n:'Shared Kitchenette',        a:'24 m² / 258 sq ft',    c:'#E8407A'},
+      {n:'Lift Lobby + WC',          a:'116 m² / 1,249 sq ft', c:'#64748B'},
+    ],
+  },
+  {
+    id:'t-l7', level:'L7', label:'Rental Office — Level 7', sub:'Standard Lettable · Open Plan',
+    zone:'rental', gfa:950, sqft:10226, occ:'~95 persons', accessType:'semi', building:'tower',
+    access:'Tenant card access',
+    desc:'Standard rental floor. 100 Mbps fibre per floor, centralised HVAC metered independently per tenant, 3.0 m finished ceiling height. Monthly common area maintenance charge covers shared lobby, lifts, and common toilets.',
+    spaces:[
+      {n:'Open Plan NLA',             a:'760 m² / 8,181 sq ft', c:'#E8407A'},
+      {n:'Meeting Rooms × 2 (8-seat)',a:'44 m² / 474 sq ft',    c:'#E8407A'},
+      {n:'Kitchenette + Break Area',  a:'30 m² / 323 sq ft',    c:'#E8407A'},
+      {n:'Lift Lobby + WC',          a:'116 m² / 1,249 sq ft', c:'#64748B'},
+    ],
+  },
+  {
+    id:'t-l6', level:'L6', label:'Rental Office — Level 6', sub:'Entry Rental Floor · Separate Lobby',
+    zone:'rental', gfa:950, sqft:10226, occ:'~95 persons', accessType:'semi', building:'tower',
+    access:'Tenant card access',
+    desc:'Lowest rental floor. Levels 6–9 share a single dedicated rental lobby entrance at ground level — fully independent from the exchange entrance. Total rental NLA across all four floors: 3,040 m². Rental lifts serve L6–L9 only and have no mechanical or access connection to exchange floors.',
+    spaces:[
+      {n:'Open Plan NLA',             a:'760 m² / 8,181 sq ft', c:'#E8407A'},
+      {n:'Meeting Rooms × 2 (8-seat)',a:'44 m² / 474 sq ft',    c:'#E8407A'},
+      {n:'Kitchenette + Break Area',  a:'30 m² / 323 sq ft',    c:'#E8407A'},
+      {n:'Lift Lobby + WC',          a:'116 m² / 1,249 sq ft', c:'#64748B'},
+    ],
+  },
+  // ── AMENITY ──
+  {
+    id:'t-l5', level:'L5', label:'Shared Amenity + Data Centre', sub:'Canteen · Primary DC · Prayer Room · End-of-Trip',
+    zone:'support', gfa:1100, sqft:11840, occ:'~200 (dining peak)', accessType:'semi', building:'tower',
+    access:'All building staff — card access',
+    desc:'Transfer and amenity level serving both exchange staff and rental tenants above. The staff canteen (120 covers) is the social heart of the tower. The primary Tier III data centre occupies a fire-rated isolated zone with direct riser access to the operations floor above. Prayer rooms and medical room are accessible to all staff.',
+    spaces:[
+      {n:'Staff Canteen (120 covers)',      a:'240 m² / 2,583 sq ft', c:'#F59E0B'},
+      {n:'Commercial Kitchen',             a:'120 m² / 1,292 sq ft', c:'#D97706'},
+      {n:'Primary Data Centre (Tier III)', a:'200 m² / 2,153 sq ft', c:'#7C3AED'},
+      {n:'UPS Room',                       a:'40 m² / 431 sq ft',    c:'#7C3AED'},
+      {n:'Prayer Room (M/F) + Medical',    a:'80 m² / 861 sq ft',    c:'#D97706'},
+      {n:'End-of-Trip (showers/lockers)',  a:'100 m² / 1,076 sq ft', c:'#D97706'},
+      {n:'Lift Lobby + WC + Circulation', a:'120 m² / 1,292 sq ft', c:'#64748B'},
+    ],
+  },
+  // ── GROUND ──
+  {
+    id:'t-l0', level:'L0', label:'Tower Ground — Dual Lobbies', sub:'Exchange Lobby · Rental Lobby · Retail · Plaza Link',
+    zone:'public', gfa:1000, sqft:10764, occ:'All building users', accessType:'public', building:'tower',
+    access:'Fully public ground floor',
+    desc:'The tower ground floor contains two completely independent lobbies side-by-side: the exchange lobby (with visitor badge scanning and security airlock) and the rental lobby (separate card-access entrance). Both face the shared public plaza. The investor education centre has its own street entrance for school groups and public walk-ins. Three retail units activate the street edge.',
+    spaces:[
+      {n:'Exchange Lobby + Security Screening', a:'250 m² / 2,691 sq ft', c:'#E8820C'},
+      {n:'Rental Lobby + Reception',           a:'200 m² / 2,153 sq ft', c:'#E8407A'},
+      {n:'Investor Education Centre',          a:'200 m² / 2,153 sq ft', c:'#2E8CE8'},
+      {n:'Retail Units × 3',                  a:'200 m² / 2,153 sq ft', c:'#12B76A'},
+      {n:'Security Control Room',              a:'40 m² / 431 sq ft',    c:'#7C3AED'},
+      {n:'WC + Circulation',                  a:'110 m² / 1,184 sq ft', c:'#64748B'},
+    ],
+  },
+];
+
+const CONVENTION = [
+  {
+    id:'c-roof', level:'Roof', label:'Convention Roof Terrace', sub:'Outdoor Events · Terrace Bar · Hall Plant',
+    zone:'convention', gfa:400, sqft:4306, occ:'~200 persons', accessType:'semi', building:'convention',
+    access:'Event access + building staff',
+    desc:'Premium outdoor events terrace unique in Kathmandu — usable for cocktail receptions, outdoor press conferences, and evening functions with city and Himalayan views. A compact MEP plant zone serves the hall below.',
+    spaces:[
+      {n:'Outdoor Event Terrace', a:'280 m² / 3,014 sq ft', c:'#12B76A'},
+      {n:'Terrace Bar + Servery', a:'60 m² / 646 sq ft',    c:'#12B76A'},
+      {n:'Convention MEP Plant',  a:'60 m² / 646 sq ft',    c:'#D97706'},
+    ],
+  },
+  {
+    id:'c-l3', level:'L3', label:'Breakout & AV Production', sub:'4 Breakout Rooms · Green Rooms · AV Control',
+    zone:'convention', gfa:700, sqft:7535, occ:'~280 persons', accessType:'semi', building:'convention',
+    access:'Registered delegates + event staff',
+    desc:'Upper convention floor. Four breakout rooms (50–80 seats each) with full AV serve delegates during events. Between events they are bookable as standalone meeting rooms by exchange staff and rental tenants. The glazed AV production suite overlooks and controls the main hall below.',
+    spaces:[
+      {n:'Breakout Rooms × 4 (50–80 seats)', a:'400 m² / 4,306 sq ft', c:'#12B76A'},
+      {n:'Speaker Prep + Green Rooms × 2',  a:'60 m² / 646 sq ft',    c:'#12B76A'},
+      {n:'AV / Production Control Suite',   a:'60 m² / 646 sq ft',    c:'#7C3AED'},
+      {n:'Storage — AV & Furniture',        a:'80 m² / 861 sq ft',    c:'#D97706'},
+      {n:'WC + Lift Lobby',                a:'100 m² / 1,076 sq ft', c:'#64748B'},
+    ],
+  },
+  {
+    id:'c-l2', level:'L2', label:'Pre-function Foyer & Gallery', sub:'Registration · Networking · Exhibition Gallery',
+    zone:'convention', gfa:750, sqft:8073, occ:'~500 persons', accessType:'public', building:'convention',
+    access:'Public during events',
+    desc:'The social engine of the convention hall. The 450 m² pre-function foyer handles registration, networking, and catering stations. It can absorb the entire hall audience during breaks. The permanent exchange history gallery is open to the public year-round. Connected to the hall below via a feature staircase and two passenger lifts.',
+    spaces:[
+      {n:'Pre-function Foyer + Registration', a:'450 m² / 4,844 sq ft', c:'#12B76A'},
+      {n:'Exchange History Gallery',          a:'200 m² / 2,153 sq ft', c:'#2E8CE8'},
+      {n:'Cloakroom + WC + Lift Lobby',      a:'100 m² / 1,076 sq ft', c:'#64748B'},
+    ],
+  },
+  {
+    id:'c-l1', level:'L1', label:'Convention Hall — Main Floor', sub:'1,000-Person Hall · Stage · Full Kitchen',
+    zone:'convention', gfa:1300, sqft:13993, occ:'1,000 max', accessType:'public', building:'convention',
+    access:'Public during events — own independent entrance',
+    desc:'The main convention hall has its own dedicated street entrance and monsoon-proof covered drop-off — completely independent from the tower. Clear height 8 m (L1–L2 void). Configurable as theatre (1,000 seats), banquet (800 covers), or standing reception (1,200 persons). Operable acoustic wall (STC ≥ 55 dB) divides into two 500-person rooms. Stage with fly tower and direct goods access from basement via 3-tonne goods lift.',
+    spaces:[
+      {n:'Convention Hall (divisible × 2)',    a:'1,000 m² / 10,764 sq ft', c:'#12B76A'},
+      {n:'Stage + Fly Tower Zone',             a:'150 m² / 1,615 sq ft',   c:'#12B76A'},
+      {n:'Full-service Commercial Kitchen',    a:'150 m² / 1,615 sq ft',   c:'#D97706'},
+      {n:'Catering BOH Corridor',              a:'60 m² / 646 sq ft',      c:'#D97706'},
+      {n:'WC + Cloakroom + Entrance Lobby',   a:'140 m² / 1,507 sq ft',   c:'#64748B'},
+    ],
+  },
+  {
+    id:'c-l0', level:'L0', label:'Convention Ground — Plaza & Entry', sub:'Covered Drop-off · Plaza Frontage · Café',
+    zone:'public', gfa:500, sqft:5381, occ:'Unlimited (plaza)', accessType:'public', building:'convention',
+    access:'Fully public — 24 / 7',
+    desc:'The convention hall ground floor is entirely open to the public. A covered drop-off canopy (essential for monsoon season) and a generous plaza frontage with café spill-out create year-round activation. The plaza connects to the tower\'s public plaza forming one unified civic precinct between the two buildings.',
+    spaces:[
+      {n:'Covered Drop-off + Canopy',      a:'150 m² / 1,615 sq ft', c:'#2E8CE8'},
+      {n:'Convention Entrance Lobby',      a:'120 m² / 1,292 sq ft', c:'#2E8CE8'},
+      {n:'Plaza Frontage + Café Spill-out',a:'230 m² / 2,476 sq ft', c:'#12B76A'},
+    ],
+  },
+];
+
+const BASEMENT = [
+  {
+    id:'b-b1', level:'B1', label:'Shared Basement 1 — Parking + DR', sub:'150 Cars · Bicycle · DR Data Centre · Archives',
+    zone:'basement', gfa:1800, sqft:19375, occ:'150 cars + staff', accessType:'semi', building:'shared',
+    access:'Controlled — ticket / card',
+    desc:'Shared basement serving both buildings via an interconnected vehicle ramp. 150 car bays: 20 visitor, 40 exchange staff, 60 rental tenant, 30 public short-stay. 12 EV charging points. The disaster recovery data centre is physically separated from the primary DC (on tower L5) in a separate fire zone — a Tier III certification requirement.',
+    spaces:[
+      {n:'Car Parking (150 bays)',        a:'1,300 m² / 13,993 sq ft', c:'#64748B'},
+      {n:'Disaster Recovery DC',          a:'100 m² / 1,076 sq ft',   c:'#7C3AED'},
+      {n:'Bicycle Parking (100 spaces)',  a:'120 m² / 1,292 sq ft',   c:'#D97706'},
+      {n:'Archives + Document Storage',   a:'100 m² / 1,076 sq ft',   c:'#D97706'},
+      {n:'Lift Lobbies + Circulation',    a:'180 m² / 1,938 sq ft',   c:'#64748B'},
+    ],
+  },
+  {
+    id:'b-b2', level:'B2', label:'Shared Basement 2 — Loading & Plant', sub:'Loading Dock · MEP Plant · Generators · Switchgear',
+    zone:'basement', gfa:1500, sqft:16146, occ:'Engineers + deliveries', accessType:'restricted', building:'shared',
+    access:'Authorised personnel only',
+    desc:'Building services base shared by both structures. Loading dock serves the convention hall (scenery, catering, AV fit-out) and tower deliveries — screened mail room with X-ray at dock entry. Two 500 kVA diesel generators provide 100% backup for data centres and trading floor with 72-hour fuel storage.',
+    spaces:[
+      {n:'Loading Dock + Screened Goods',   a:'400 m² / 4,306 sq ft', c:'#D97706'},
+      {n:'Main MEP Plant Room (HVAC)',       a:'350 m² / 3,767 sq ft', c:'#D97706'},
+      {n:'Diesel Generators × 2 + Fuel',   a:'120 m² / 1,292 sq ft', c:'#D97706'},
+      {n:'Electrical Switchgear + MV Room', a:'100 m² / 1,076 sq ft', c:'#D97706'},
+      {n:'Water Tanks + Pump Room',          a:'80 m² / 861 sq ft',   c:'#D97706'},
+      {n:'Goods Lift Lobby + Circulation',  a:'150 m² / 1,615 sq ft', c:'#64748B'},
+    ],
+  },
+];
+
+const ALL_FLOORS = [...TOWER, ...CONVENTION, ...BASEMENT];
+let activeId = null;
+
+// ─────────────────────────────────────────────────────────────
+// RENDER
+// ─────────────────────────────────────────────────────────────
+function renderBuilding() {
+  document.getElementById('bld-headers').innerHTML = `
+    <div class="bld-header">
+      <div class="bld-header-dot" style="background:${C.exchange}"></div>
+      <div>
+        <div class="bld-header-title">Office Tower</div>
+        <div style="font-size:9px;color:var(--text-tertiary);margin-top:1px">Exchange HQ (top) · Rental (mid)</div>
+      </div>
+    </div>
+    <div class="bld-header-sep"></div>
+    <div class="bld-header">
+      <div class="bld-header-dot" style="background:${C.convention}"></div>
+      <div>
+        <div class="bld-header-title">Convention Hall</div>
+        <div style="font-size:9px;color:var(--text-tertiary);margin-top:1px">Separate structure · Own entrance</div>
+      </div>
+    </div>
+  `;
+
+  const towerSeps = {
+    support:'Rooftop',
+    exchange:'Exchange HQ — L10 to L13',
+    rental:'Rental Offices — L6 to L9',
+    public:'Ground Level',
+  };
+  const towerStack = document.getElementById('stack-tower');
+  towerStack.innerHTML = '';
+  let lastZT = null;
+  TOWER.forEach((f,i) => {
+    if (f.zone !== lastZT && towerSeps[f.zone]) { towerStack.appendChild(makeSep(towerSeps[f.zone])); lastZT=f.zone; }
+    towerStack.appendChild(makeCard(f, i));
+  });
+
+  const convSeps = { convention:'Convention Levels', public:'Ground Level' };
+  const convStack = document.getElementById('stack-conv');
+  convStack.innerHTML = '';
+  let lastZC = null;
+  CONVENTION.forEach((f,i) => {
+    if (f.zone !== lastZC && convSeps[f.zone]) { convStack.appendChild(makeSep(convSeps[f.zone])); lastZC=f.zone; }
+    convStack.appendChild(makeCard(f, i + TOWER.length));
+  });
+
+  const old = document.getElementById('basement-section');
+  if (old) old.remove();
+  const bs = document.createElement('div');
+  bs.id = 'basement-section';
+  bs.className = 'basement-section';
+  bs.innerHTML = `<div class="basement-label">Shared Basement — Both Buildings</div>`;
+  BASEMENT.forEach(f => bs.appendChild(makeBasementCard(f)));
+  document.getElementById('col-buildings').appendChild(bs);
+}
+
+function makeSep(label) {
+  const d = document.createElement('div');
+  d.className = 'zone-sep';
+  d.innerHTML = `<div class="zone-sep-line"></div><div class="zone-sep-label">${label}</div><div class="zone-sep-line"></div>`;
+  return d;
+}
+
+function makeCard(f, animIdx) {
+  const col = C[f.zone];
+  const card = document.createElement('div');
+  card.className = 'floor-card';
+  card.dataset.id = f.id;
+  card.style.animationDelay = (animIdx * 0.025) + 's';
+  card.innerHTML = `
+    <div class="accent-bar" style="background:${col}"></div>
+    <div class="floor-badge" style="background:${col}20;color:${col}">${f.level}</div>
+    <div class="floor-card-body">
+      <div class="floor-card-name">${f.label}</div>
+      <div class="floor-card-sub">${f.sub}</div>
+    </div>
+    <div style="text-align:right;flex-shrink:0">
+      <div class="floor-card-area">${f.gfa.toLocaleString()}</div>
+      <div class="floor-card-unit">m²</div>
+    </div>
+  `;
+  card.addEventListener('click', () => selectFloor(f.id));
+  return card;
+}
+
+function makeBasementCard(f) {
+  const col = C[f.zone];
+  const card = document.createElement('div');
+  card.className = 'basement-card';
+  card.dataset.id = f.id;
+  card.innerHTML = `
+    <div class="accent-bar" style="background:${col}"></div>
+    <div class="floor-badge" style="background:${col}20;color:${col}">${f.level}</div>
+    <div class="floor-card-body">
+      <div class="floor-card-name">${f.label}</div>
+      <div class="floor-card-sub">${f.sub}</div>
+    </div>
+    <div style="text-align:right;flex-shrink:0">
+      <div class="floor-card-area">${f.gfa.toLocaleString()}</div>
+      <div class="floor-card-unit">m²</div>
+    </div>
+  `;
+  card.addEventListener('click', () => selectFloor(f.id));
+  return card;
+}
+
+// ─────────────────────────────────────────────────────────────
+// SELECT FLOOR
+// ─────────────────────────────────────────────────────────────
+function selectFloor(id) {
+  activeId = id;
+  const f = ALL_FLOORS.find(x => x.id === id);
+  const col = C[f.zone];
+  const ac = ACCESS[f.accessType] || C.basement;
+  const icon = ACCESS_ICON[f.accessType] || '⚪';
+  const bld = f.building === 'tower' ? 'Office Tower' : f.building === 'convention' ? 'Convention Hall' : 'Shared Basement';
+
+  document.querySelectorAll('.floor-card, .basement-card').forEach(c => c.classList.remove('active'));
+  const el = document.querySelector(`[data-id="${id}"]`);
+  if (el) el.classList.add('active');
+
+  document.getElementById('col-detail').innerHTML = `
+    <div class="detail-animate">
+      <div class="detail-floor-tag">${bld} · ${f.level}</div>
+      <div class="detail-title">${f.label}</div>
+      <div class="detail-chip" style="background:${col}18;color:${col};border:1px solid ${col}30">${f.sub}</div>
+      <div class="detail-desc">${f.desc}</div>
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">GFA</div>
+          <div class="stat-value">${f.gfa.toLocaleString()}</div>
+          <div class="stat-unit">square metres</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">GFA</div>
+          <div class="stat-value">${f.sqft.toLocaleString()}</div>
+          <div class="stat-unit">square feet</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Occupancy</div>
+          <div class="stat-value" style="font-size:14px;letter-spacing:-0.3px">${f.occ}</div>
+          <div class="stat-unit">design capacity</div>
+        </div>
+      </div>
+      <div class="spaces-title">Spaces on This Floor</div>
+      ${f.spaces.map(s => `
+        <div class="space-row">
+          <div class="space-dot" style="background:${s.c}"></div>
+          <div class="space-name">${s.n}</div>
+          <div class="space-area">${s.a}</div>
+        </div>`).join('')}
+      <div class="access-row" style="background:${ac}12;border-color:${ac}30;color:${ac}">
+        <span>${icon}</span><span>${f.access}</span>
+      </div>
+    </div>
+  `;
+}
+
+// ─────────────────────────────────────────────────────────────
+// TABS
+// ─────────────────────────────────────────────────────────────
+function setTab(tab, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  if (tab === 'schedule') {
+    const groups = [
+      { label:'Office Tower — Exchange HQ',       floors:TOWER.filter(f=>f.zone==='exchange'), color:C.exchange },
+      { label:'Office Tower — Rental Floors',      floors:TOWER.filter(f=>f.zone==='rental'),   color:C.rental },
+      { label:'Office Tower — Amenity & Ground',   floors:TOWER.filter(f=>['support','public'].includes(f.zone)), color:C.support },
+      { label:'Convention Hall',                   floors:CONVENTION, color:C.convention },
+      { label:'Shared Basement',                   floors:BASEMENT,   color:C.basement },
+    ];
+    const totalGFA  = ALL_FLOORS.reduce((s,f)=>s+f.gfa, 0);
+    const totalSqft = ALL_FLOORS.reduce((s,f)=>s+f.sqft,0);
+
+    document.getElementById('col-detail').innerHTML = `
+      <div class="detail-animate">
+        <div class="detail-floor-tag">Full Area Schedule — Both Buildings</div>
+        <div class="detail-title" style="margin-bottom:20px">Area by Floor</div>
+        <table class="area-table">
+          <thead><tr><th>Level</th><th>Space</th><th>m²</th><th>sq ft</th></tr></thead>
+          <tbody>
+            ${groups.map(g=>`
+              <tr class="section-row"><td colspan="4">${g.label}</td></tr>
+              ${g.floors.map(f=>`
+                <tr onclick="selectFloor('${f.id}');setTabByName('zoning')">
+                  <td style="color:var(--level-color);font-size:10px">${f.level}</td>
+                  <td><span style="display:inline-flex;align-items:center;gap:7px">
+                    <span style="width:6px;height:6px;border-radius:50%;background:${C[f.zone]};display:inline-block;flex-shrink:0"></span>
+                    ${f.label}</span></td>
+                  <td>${f.gfa.toLocaleString()}</td>
+                  <td>${f.sqft.toLocaleString()}</td>
+                </tr>`).join('')}
+            `).join('')}
+            <tr class="total-row">
+              <td colspan="2">Total GFA — Both Buildings</td>
+              <td>${totalGFA.toLocaleString()}</td>
+              <td>${totalSqft.toLocaleString()}</td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="margin-top:28px">
+          <div class="spaces-title">Zone Distribution</div>
+          ${groups.map(g=>{
+            const gfa = g.floors.reduce((s,f)=>s+f.gfa,0);
+            const pct = Math.round(gfa/totalGFA*100);
+            return `<div class="zone-bar-row">
+              <div class="zone-bar-header">
+                <span style="color:${g.color};font-size:11px;font-weight:600">${g.label}</span>
+                <span style="color:var(--text-tertiary);font-size:10px">${gfa.toLocaleString()} m² · ${pct}%</span>
+              </div>
+              <div class="zone-bar-track"><div class="zone-bar-fill" style="width:${pct}%;background:${g.color}"></div></div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  } else {
+    if (activeId) selectFloor(activeId);
+    else document.getElementById('col-detail').innerHTML = `<div class="empty-state"><div class="empty-icon">🏛</div><div class="empty-text">Select any floor to<br>explore its programme</div></div>`;
+  }
+}
+
+function setTabByName(name) {
+  const btns = document.querySelectorAll('.tab-btn');
+  setTab(name, name==='zoning' ? btns[0] : btns[1]);
+}
+
+// ─────────────────────────────────────────────────────────────
+// THEME TOGGLE
+// ─────────────────────────────────────────────────────────────
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('toggle-icon').textContent = isDark ? '🌙' : '☀️';
+}
+
+// ─────────────────────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────────────────────
+renderBuilding();
+</script>
+</body>
+</html>
